@@ -1,0 +1,6 @@
+# Note: the spacy model en_core_web_lg must be downloaded separately. 
+# Run setup.sh to automatically install these requirements and download the model.
+presidio-analyzer
+presidio-anonymizer
+pydantic>=2
+pytest

@@ -1,0 +1,130 @@
+[
+    {
+        "user_question": "What is the weather like at 19.066, 77.174 ? My number is 9876543210",
+        "bot_response": "The weather is currently sunny with a high of 32°C.",
+        "agent_turns": [
+            {
+                "parts": [
+                    {
+                        "tool_name": "weather_forecast",
+                        "args": {"latitude": 19.066, "longitude": 77.174, "days": 5},
+                        "tool_call_id": "call_1",
+                        "part_kind": "tool-call"
+                    }
+                ],
+                "timestamp": "2026-01-20T05:54:15.673313Z"
+            },
+            {
+                "parts": [
+                    {
+                        "tool_name": "weather_forecast",
+                        "content": "Sunny, 32°C, humidity 45%, wind 12 km/h",
+                        "tool_call_id": "call_1",
+                        "part_kind": "tool-return"
+                    }
+                ],
+                "timestamp": "2026-01-20T05:54:16.270192Z"
+            }
+        ]
+    },
+    {
+        "user_question": "What crops should I grow on my farm? Contact me at farmer@example.com",
+        "bot_response": "Based on your soil and location, I recommend growing soybean and cotton this season.",
+        "agent_turns": [
+            {
+                "parts": [
+                    {
+                        "tool_name": "fetch_agristack_data",
+                        "args": {},
+                        "tool_call_id": "call_2",
+                        "part_kind": "tool-call"
+                    }
+                ],
+                "timestamp": "2026-01-20T06:10:00.000000Z"
+            },
+            {
+                "parts": [
+                    {
+                        "tool_name": "fetch_agristack_data",
+                        "content": "Farmer Details: District: Loha, Maharashtra. Total Plot Area: 2.5 hectares. Soil Type: Black Cotton Soil.",
+                        "tool_call_id": "call_2",
+                        "part_kind": "tool-return"
+                    }
+                ],
+                "timestamp": "2026-01-20T06:10:01.500000Z"
+            },
+            {
+                "parts": [
+                    {
+                        "tool_name": "crop_recommendation",
+                        "args": {"soil_type": "black_cotton", "district": "Loha", "season": "kharif"},
+                        "tool_call_id": "call_3",
+                        "part_kind": "tool-call"
+                    }
+                ],
+                "timestamp": "2026-01-20T06:10:02.000000Z"
+            },
+            {
+                "parts": [
+                    {
+                        "tool_name": "crop_recommendation",
+                        "content": "Recommended crops: Soybean, Cotton, Tur Dal",
+                        "tool_call_id": "call_3",
+                        "part_kind": "tool-return"
+                    }
+                ],
+                "timestamp": "2026-01-20T06:10:03.200000Z"
+            }
+        ]
+    },
+    {
+        "user_question": "How much subsidy can I get for drip irrigation? My Aadhaar is 1234-5678-9012",
+        "bot_response": "You are eligible for up to 55% subsidy on drip irrigation under the PMKSY scheme.",
+        "agent_turns": [
+            {
+                "parts": [
+                    {
+                        "tool_name": "fetch_agristack_data",
+                        "args": {},
+                        "tool_call_id": "call_4",
+                        "part_kind": "tool-call"
+                    }
+                ],
+                "timestamp": "2026-01-20T07:00:00.000000Z"
+            },
+            {
+                "parts": [
+                    {
+                        "tool_name": "fetch_agristack_data",
+                        "content": "error: timeout fetching farmer record",
+                        "tool_call_id": "call_4",
+                        "part_kind": "tool-return"
+                    }
+                ],
+                "timestamp": "2026-01-20T07:00:01.800000Z"
+            },
+            {
+                "parts": [
+                    {
+                        "tool_name": "subsidy_lookup",
+                        "args": {"scheme": "PMKSY", "category": "drip_irrigation", "state": "Maharashtra"},
+                        "tool_call_id": "call_5",
+                        "part_kind": "tool-call"
+                    }
+                ],
+                "timestamp": "2026-01-20T07:00:02.500000Z"
+            },
+            {
+                "parts": [
+                    {
+                        "tool_name": "subsidy_lookup",
+                        "content": "PMKSY drip irrigation subsidy: General category 55%, SC/ST 65%",
+                        "tool_call_id": "call_5",
+                        "part_kind": "tool-return"
+                    }
+                ],
+                "timestamp": "2026-01-20T07:00:03.900000Z"
+            }
+        ]
+    }
+]
